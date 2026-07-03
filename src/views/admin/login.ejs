@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | AI-Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <main class="login-card">
+      <img src="/images/ai_solutions_logo.png" alt="AI-Solutions logo">
+      <h1>Admin Login</h1>
+      <% if (error && error.length) { %><div class="flash error"><%= error[0] %></div><% } %>
+      <form method="POST" action="/admin/login" class="public-form single">
+        <label>Email address<input type="email" name="email" required></label>
+        <label>Password<input type="password" name="password" required></label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Login</button>
+      </form>
+      <a class="forgot-link" href="/admin/forgot-password">Forgot password?</a>
+      <a class="login-return" href="/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Return to website</a>
+    </main>
+    <footer class="login-footer">AI-Solutions secure administration</footer>
+  </div>
+</body>
+</html>

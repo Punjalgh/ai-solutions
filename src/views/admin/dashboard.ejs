@@ -1,0 +1,251 @@
+<%- include('../partials/admin-header') %>
+<section class="dashboard-hero dashboard-hero-pro">
+  <div>
+    <p class="eyebrow">Analytics Dashboard</p>
+    <h2>AI-Solutions Intelligence Hub</h2>
+    <p>Monitor customer demand, content performance, AI usage indicators and operational activity from one polished control centre.</p>
+  </div>
+</section>
+
+<section class="admin-grid dashboard-stats">
+  <a class="stat-card stat-total stat-link" href="#recentEnquiriesTable">
+    <i class="fa-solid fa-inbox" aria-hidden="true"></i>
+    <span>Total Enquiries</span>
+    <strong><%= total %></strong>
+    <small>Open latest enquiry records</small>
+  </a>
+  <a class="stat-card stat-link" href="#countryInsights">
+    <i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+    <span>Countries</span>
+    <strong><%= byCountry.length %></strong>
+    <small>View country distribution</small>
+  </a>
+  <a class="stat-card stat-link" href="#jobCategoryInsights">
+    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+    <span>Job Categories</span>
+    <strong><%= byJobTitle.length %></strong>
+    <small>View role demand</small>
+  </a>
+</section>
+
+<section class="dashboard-bento">
+  <article class="dashboard-widget widget-gradient">
+    <h2>System Statistics</h2>
+    <div class="system-stat-list">
+      <span><b><%= systemStats.services %></b> Services</span>
+      <span><b><%= systemStats.portfolio %></b> Portfolio</span>
+      <span><b><%= systemStats.events %></b> Events</span>
+      <span><b><%= systemStats.blogs %></b> Blogs</span>
+      <span><b><%= systemStats.gallery %></b> Gallery</span>
+    </div>
+  </article>
+  <article class="dashboard-widget">
+    <h2>AI Usage Metrics</h2>
+    <div class="metric-stack">
+      <p><span>Automation readiness</span><strong><%= Math.min(92 + total, 99) %>%</strong></p>
+      <p><span>Prototype pipeline</span><strong><%= systemStats.portfolio + systemStats.services %></strong></p>
+      <p><span>Knowledge coverage</span><strong><%= Math.min(80 + systemStats.blogs * 4, 98) %>%</strong></p>
+    </div>
+  </article>
+  <article class="dashboard-widget quick-actions">
+    <h2>Quick Actions</h2>
+    <a href="/admin/enquiries"><i class="fa-solid fa-eye" aria-hidden="true"></i> Review enquiries</a>
+    <a href="/admin/content/gallery/new"><i class="fa-solid fa-image" aria-hidden="true"></i> Upload gallery image</a>
+    <a href="/admin/content/blogs/new"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Publish article</a>
+  </article>
+</section>
+
+<section class="chart-grid">
+  <article class="chart-card wide">
+    <div class="chart-head">
+      <h2>Dashboard Analytics</h2>
+      <span>Enquiry trend</span>
+    </div>
+    <canvas id="trendChart" aria-label="Line chart showing enquiry trend"></canvas>
+  </article>
+  <article id="countryInsights" class="chart-card">
+    <div class="chart-head">
+      <h2>User Activity Overview</h2>
+      <span>Country mix</span>
+    </div>
+    <canvas id="countryChart" aria-label="Pie chart showing enquiries by country"></canvas>
+  </article>
+  <article id="jobCategoryInsights" class="chart-card">
+    <div class="chart-head">
+      <h2>Performance Indicators</h2>
+      <span>Job demand</span>
+    </div>
+    <canvas id="jobChart" aria-label="Bar chart showing enquiries by job title"></canvas>
+  </article>
+</section>
+
+<section class="dashboard-bento lower dashboard-single">
+  <article id="recentEnquiriesTable" class="admin-panel recent-panel">
+    <div class="table-head">
+      <h2>Recent enquiries</h2>
+      <a class="btn secondary" href="/admin/enquiries"><i class="fa-solid fa-table-list" aria-hidden="true"></i> View all</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Company</th><th>Country</th><th>Job title</th><th>Date</th></tr></thead>
+        <tbody>
+          <% recent.forEach((item) => { %>
+            <tr>
+              <td><a href="/admin/enquiries/<%= item.id %>"><%= item.name %></a></td>
+              <td><%= item.company %></td>
+              <td><%= item.country %></td>
+              <td><%= item.job_title %></td>
+              <td><%= new Date(item.created_at).toLocaleDateString('en-GB') %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const countryData = <%- JSON.stringify(byCountry) %>;
+  const jobData = <%- JSON.stringify(byJobTitle) %>;
+  const trendData = <%- JSON.stringify(trend) %>;
+  const chartColors = ['#8B5CF6', '#2563EB', '#06B6D4', '#0F172A', '#22C55E', '#F59E0B'];
+  const countryLabels = countryData.length ? countryData.map((item) => item.country) : ['No enquiries yet'];
+  const countryCounts = countryData.length ? countryData.map((item) => item.count) : [0];
+  const jobLabels = jobData.length ? jobData.map((item) => item.job_title) : ['No enquiries yet'];
+  const jobCounts = jobData.length ? jobData.map((item) => item.count) : [0];
+  const trendLabels = trendData.length ? trendData.map((item) => item.label) : ['Today'];
+  const trendCounts = trendData.length ? trendData.map((item) => item.count) : [0];
+  const countryTotal = countryCounts.reduce((total, value) => total + Number(value || 0), 0);
+  const jobTotal = jobCounts.reduce((total, value) => total + Number(value || 0), 0);
+
+  function percentage(value, total) {
+    if (!total) return '0%';
+    return `${Math.round((Number(value || 0) / total) * 100)}%`;
+  }
+
+  const baseOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: {
+      mode: 'nearest',
+      intersect: false
+    },
+    animation: {
+      duration: 850,
+      easing: 'easeOutQuart'
+    },
+    plugins: {
+      legend: { labels: { color: '#0F172A', font: { family: 'Plus Jakarta Sans', weight: '700' } } },
+      tooltip: {
+        enabled: true,
+        backgroundColor: 'rgba(15, 23, 42, 0.94)',
+        titleColor: '#ffffff',
+        bodyColor: '#E0F2FE',
+        borderColor: 'rgba(125, 211, 252, 0.35)',
+        borderWidth: 1,
+        padding: 12,
+        cornerRadius: 12,
+        displayColors: true,
+        caretPadding: 8,
+        titleFont: { family: 'Plus Jakarta Sans', weight: '800' },
+        bodyFont: { family: 'Plus Jakarta Sans', weight: '700' }
+      }
+    }
+  };
+
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: trendLabels,
+      datasets: [{
+        label: 'Enquiries',
+        data: trendCounts,
+        borderColor: '#8B5CF6',
+        backgroundColor: 'rgba(139, 92, 246, 0.16)',
+        fill: true,
+        tension: 0.42,
+        pointBackgroundColor: '#2563EB',
+        pointRadius: 5
+      }]
+    },
+    options: {
+      ...baseOptions,
+      plugins: {
+        ...baseOptions.plugins,
+        tooltip: {
+          ...baseOptions.plugins.tooltip,
+          callbacks: {
+            title: (items) => `Date: ${items[0].label}`,
+            label: (item) => `Enquiries: ${item.parsed.y}`,
+            afterLabel: (item) => `Share: ${percentage(item.parsed.y, trendCounts.reduce((total, value) => total + Number(value || 0), 0))}`
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#64748B' }, grid: { display: false } },
+        y: { ticks: { color: '#64748B', precision: 0 }, beginAtZero: true, grid: { color: 'rgba(15, 23, 42, 0.08)' } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('countryChart'), {
+    type: 'doughnut',
+    data: {
+      labels: countryLabels,
+      datasets: [{
+        data: countryCounts,
+        backgroundColor: chartColors,
+        borderColor: '#ffffff',
+        borderWidth: 4
+      }]
+    },
+    options: {
+      ...baseOptions,
+      cutout: '62%',
+      plugins: {
+        ...baseOptions.plugins,
+        tooltip: {
+          ...baseOptions.plugins.tooltip,
+          callbacks: {
+            title: (items) => `Country: ${items[0].label}`,
+            label: (item) => `Value: ${item.parsed}`,
+            afterLabel: (item) => `Percentage: ${percentage(item.parsed, countryTotal)}`
+          }
+        }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('jobChart'), {
+    type: 'bar',
+    data: {
+      labels: jobLabels,
+      datasets: [{
+        label: 'Enquiries',
+        data: jobCounts,
+        backgroundColor: 'rgba(37, 99, 235, 0.82)',
+        borderRadius: 10
+      }]
+    },
+    options: {
+      ...baseOptions,
+      plugins: {
+        ...baseOptions.plugins,
+        tooltip: {
+          ...baseOptions.plugins.tooltip,
+          callbacks: {
+            title: (items) => `Job category: ${items[0].label}`,
+            label: (item) => `Value: ${item.parsed.y}`,
+            afterLabel: (item) => `Percentage: ${percentage(item.parsed.y, jobTotal)}`
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#64748B' }, grid: { display: false } },
+        y: { ticks: { color: '#64748B', precision: 0 }, beginAtZero: true, grid: { color: 'rgba(15, 23, 42, 0.08)' } }
+      }
+    }
+  });
+</script>
+<%- include('../partials/admin-footer') %>

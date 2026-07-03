@@ -1,0 +1,47 @@
+<%- include('../partials/admin-header') %>
+<section class="admin-panel">
+  <div class="table-head">
+    <h2><%= config.title %></h2>
+    <a class="btn primary" href="/admin/content/<%= type %>/new">
+      <i class="fa-solid fa-plus" aria-hidden="true"></i> Add new
+    </a>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <% if (config.imageField) { %><th>Image</th><% } %>
+          <% config.fields.forEach((field) => { %><th><%= config.labels[field] %></th><% }) %>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach((row) => { %>
+          <tr>
+            <% if (config.imageField) { %>
+              <td>
+                <% if (row.image_path) { %>
+                  <img class="admin-thumb" src="<%= row.image_path %>" alt="<%= row.title %> image">
+                <% } else { %>
+                  <span class="muted-text">No image</span>
+                <% } %>
+              </td>
+            <% } %>
+            <% config.fields.forEach((field) => { %><td><%= row[field] %></td><% }) %>
+            <td class="actions">
+              <a class="icon-btn edit-btn" href="/admin/content/<%= type %>/<%= row.id %>/edit" title="Edit" aria-label="Edit item">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              </a>
+              <form method="POST" action="/admin/content/<%= type %>/<%= row.id %>?_method=DELETE">
+                <button class="icon-btn delete-btn" type="submit" title="Delete" aria-label="Delete item">
+                  <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+                </button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('../partials/admin-footer') %>

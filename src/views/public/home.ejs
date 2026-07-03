@@ -1,0 +1,65 @@
+<%- include('../partials/public-header') %>
+<section class="hero">
+  <div class="hero-orbit hero-orbit-one"></div>
+  <div class="hero-orbit hero-orbit-two"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="welcome-chip public-welcome"><i class="fa-solid fa-robot" aria-hidden="true"></i> Welcome to AI-Solutions</div>
+      <p class="eyebrow">Innovate | Support | Empower</p>
+      <h1><span>AI-powered software</span> for smarter business growth.</h1>
+      <p>AI-Solutions designs affordable prototypes and production-ready software that help organisations automate workflows, improve decisions, and create a better digital employee experience.</p>
+      <form id="ideaPlannerForm" class="hero-command" aria-label="Ask Ally">
+        <span>ASK(AI Smart Knowledge)</span>
+        <label class="sr-only" for="ideaPlannerInput">Ask Ally a question</label>
+        <input id="ideaPlannerInput" name="idea" type="text" placeholder="Talk to Ally about your Queries" autocomplete="off">
+        <button type="submit">Ask Ally</button>
+      </form>
+      <div id="ideaPlannerResult" class="idea-plan" aria-live="polite" hidden></div>
+      <div class="button-row">
+        <a class="btn primary" href="/services"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> View Services</a>
+        <a class="btn secondary" href="/contact"><i class="fa-solid fa-message" aria-hidden="true"></i> Contact Us</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-label="AI dashboard preview">
+      <div class="ai-robot">
+        <div class="robot-head"><span></span><span></span></div>
+        <div class="robot-body"></div>
+      </div>
+      <div class="metric-card floating-card one"><strong>98%</strong><span>Workflow clarity</span></div>
+      <div class="metric-card floating-card two"><strong>24/7</strong><span>AI support</span></div>
+      <div class="metric-card floating-card three"><strong>4.8</strong><span>Average rating</span></div>
+      <div class="signal-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="container section-head">
+    <p class="eyebrow">Featured solutions</p>
+    <h2>Practical AI services customers can understand.</h2>
+  </div>
+  <div class="container card-grid">
+    <% services.forEach((service) => { %>
+      <article class="card">
+        <span class="card-icon"><%= service.icon_label %></span>
+        <h3><%= service.title %></h3>
+        <p><%= service.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">Upcoming events</p>
+      <h2>Learn how AI can improve daily operations.</h2>
+    </div>
+    <div class="mini-list">
+      <% events.forEach((event) => { %>
+        <a href="/events"><strong><%= event.title %></strong><span><%= event.location %></span></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

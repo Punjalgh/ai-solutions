@@ -1,0 +1,44 @@
+<%- include('../partials/public-header') %>
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Gallery and Blog</p>
+    <h1>Promotional content for AI, automation and business innovation.</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container section-head">
+    <h2>Promotional event gallery</h2>
+  </div>
+  <div class="container gallery-grid">
+    <% gallery.forEach((item) => { %>
+      <article class="gallery-item">
+        <% if (item.image_path) { %>
+          <img class="gallery-photo" src="<%= item.image_path %>" alt="<%= item.title %>">
+        <% } else { %>
+          <div class="image-placeholder"><%= item.image_label %></div>
+        <% } %>
+        <h3><%= item.title %></h3>
+        <p><%= item.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container section-head">
+    <h2>Articles</h2>
+    <p>Short insights on AI adoption, digital employee experience, automation and responsible business innovation.</p>
+  </div>
+  <div class="container card-grid">
+    <% blogs.forEach((blog) => { %>
+      <article class="card blog-card">
+        <% if (blog.image_path) { %>
+          <img class="blog-photo" src="<%= blog.image_path %>" alt="<%= blog.title %>">
+        <% } %>
+        <span class="pill"><%= blog.category %></span>
+        <h2><%= blog.title %></h2>
+        <p><%= blog.summary %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

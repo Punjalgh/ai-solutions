@@ -1,0 +1,29 @@
+<%- include('../partials/admin-header') %>
+<section class="admin-panel detail-list">
+  <nav class="record-nav" aria-label="Enquiry record navigation">
+    <a class="record-nav-btn <%= recordNav.previous ? '' : 'disabled' %>" href="<%= recordNav.previous ? `/admin/enquiries/${recordNav.previous.id}` : '#' %>" aria-disabled="<%= recordNav.previous ? 'false' : 'true' %>">
+      <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
+    </a>
+    <a class="record-nav-btn <%= recordNav.next ? '' : 'disabled' %>" href="<%= recordNav.next ? `/admin/enquiries/${recordNav.next.id}` : '#' %>" aria-disabled="<%= recordNav.next ? 'false' : 'true' %>">
+      Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+    </a>
+  </nav>
+  <p><strong>Name:</strong> <%= enquiry.name %></p>
+  <p><strong>Email:</strong> <%= enquiry.email %></p>
+  <p><strong>Phone:</strong> <%= enquiry.phone %></p>
+  <p><strong>Company:</strong> <%= enquiry.company %></p>
+  <p><strong>Country:</strong> <%= enquiry.country %></p>
+  <p><strong>Job title:</strong> <%= enquiry.job_title %></p>
+  <p><strong>Job details:</strong></p>
+  <p><%= enquiry.job_details %></p>
+  <p><strong>Submitted:</strong> <%= new Date(enquiry.created_at).toLocaleString('en-GB') %></p>
+  <div class="button-row">
+    <a class="btn secondary" href="/admin/enquiries"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</a>
+    <form method="POST" action="/admin/enquiries/<%= enquiry.id %>?_method=DELETE">
+      <button class="icon-btn delete-btn" type="submit" title="Delete" aria-label="Delete enquiry">
+        <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+      </button>
+    </form>
+  </div>
+</section>
+<%- include('../partials/admin-footer') %>

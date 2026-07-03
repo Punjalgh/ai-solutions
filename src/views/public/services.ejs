@@ -1,0 +1,32 @@
+<%- include('../partials/public-header') %>
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Software Solutions</p>
+    <h1>AI services designed for automation, insight, support and security.</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container card-grid">
+    <% services.forEach((service) => { %>
+      <article class="card">
+        <span class="card-icon"><%= service.icon_label %></span>
+        <h2><%= service.title %></h2>
+        <p><%= service.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">How delivery works</p>
+      <h2>From business problem to AI prototype in a clear workflow.</h2>
+    </div>
+    <div class="mini-list">
+      <a href="/contact"><strong>1. Discovery</strong><span>Map goals, data and users</span></a>
+      <a href="/portfolio"><strong>2. Prototype</strong><span>Build a focused proof of concept</span></a>
+      <a href="/feedback"><strong>3. Improve</strong><span>Measure outcomes and refine</span></a>
+    </div>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

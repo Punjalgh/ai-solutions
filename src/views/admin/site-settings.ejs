@@ -1,0 +1,13 @@
+<%- include('../partials/admin-header') %>
+<section class="admin-panel">
+  <p>Prototype placeholders for future site controls. These demonstrate where an admin could manage branding and presentation settings.</p>
+  <div class="settings-grid">
+    <% settings.forEach((setting) => { %>
+      <article class="setting-card">
+        <h2><%= setting.setting_key.replace('_', ' ') %></h2>
+        <p><%= setting.setting_value %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<%- include('../partials/admin-footer') %>

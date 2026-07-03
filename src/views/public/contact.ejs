@@ -1,0 +1,39 @@
+<%- include('../partials/public-header') %>
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Contact Us</p>
+    <h1>Tell AI-Solutions about your software idea or business challenge.</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container contact-layout">
+    <aside class="contact-info" aria-label="AI-Solutions contact information">
+      <p class="eyebrow">Contact Details</p>
+      <h2>Reach AI-Solutions directly.</h2>
+      <div class="contact-info-list">
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i><span><strong>Phone</strong>+44 191 555 0184</span></p>
+        <p><i class="fa-solid fa-envelope" aria-hidden="true"></i><span><strong>Email</strong>hello@ai-solutions.co.uk</span></p>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Location</strong>St Peter's Gate, Sunderland, SR6 0AN, United Kingdom</span></p>
+        <p><i class="fa-solid fa-clock" aria-hidden="true"></i><span><strong>Working hours</strong>Monday to Friday, 9:00 A.M. to 6:00 P.M. GMT</span></p>
+      </div>
+    </aside>
+    <div class="form-shell">
+      <% if (validationErrors && validationErrors.length) { %>
+        <div class="flash error">
+          <% validationErrors.forEach((item) => { %><p><%= item.msg %></p><% }) %>
+        </div>
+      <% } %>
+      <form class="public-form" method="POST" action="/contact">
+        <label>Name<input name="name" value="<%= formData.name || '' %>" required></label>
+        <label>Email address<input type="email" name="email" value="<%= formData.email || '' %>" required></label>
+        <label>Phone number<input name="phone" value="<%= formData.phone || '' %>" required></label>
+        <label>Company name<input name="company" value="<%= formData.company || '' %>" required></label>
+        <label>Country<input name="country" value="<%= formData.country || '' %>" required></label>
+        <label>Job title<input name="job_title" value="<%= formData.job_title || '' %>" required></label>
+        <label class="full">Job details<textarea name="job_details" rows="6" required><%= formData.job_details || '' %></textarea></label>
+        <button class="btn primary" type="submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | AI-Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="/">
+        <img src="/images/ai_solutions_logo.png" alt="AI-Solutions logo">
+        <span>AI-Solutions</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu">Menu</button>
+      <div class="nav-links">
+        <a class="<%= currentPath === '/' ? 'active' : '' %>" href="/">Home</a>
+        <a class="<%= currentPath.startsWith('/about') ? 'active' : '' %>" href="/about">About</a>
+        <a class="<%= currentPath.startsWith('/services') ? 'active' : '' %>" href="/services">Services</a>
+        <a class="<%= currentPath.startsWith('/portfolio') ? 'active' : '' %>" href="/portfolio">Portfolio</a>
+        <a class="<%= currentPath.startsWith('/feedback') ? 'active' : '' %>" href="/feedback">Feedback</a>
+        <a class="<%= currentPath.startsWith('/gallery-blog') ? 'active' : '' %>" href="/gallery-blog">Gallery & Blog</a>
+        <a class="<%= currentPath.startsWith('/events') ? 'active' : '' %>" href="/events">Events</a>
+        <a class="<%= currentPath.startsWith('/contact') ? 'active' : '' %>" href="/contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <% if (success && success.length) { %>
+      <div class="flash success container"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error container"><%= error[0] %></div>
+    <% } %>

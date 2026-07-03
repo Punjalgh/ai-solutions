@@ -1,0 +1,25 @@
+<%- include('../partials/public-header') %>
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Past Solutions</p>
+    <h1>Industry-focused AI prototypes and software platforms.</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container card-grid">
+    <% items.forEach((item) => { %>
+      <article class="card portfolio-card">
+        <span class="pill"><%= item.industry %></span>
+        <h2><%= item.title %></h2>
+        <p><%= item.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container content-panel">
+    <h2>What these projects demonstrate</h2>
+    <p>Each portfolio item shows how AI-Solutions adapts artificial intelligence to a real operational context: healthcare workflows, retail insight, education management, logistics optimisation and AI-supported security monitoring.</p>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

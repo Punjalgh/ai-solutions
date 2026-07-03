@@ -1,0 +1,29 @@
+<%- include('../partials/public-header') %>
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Events</p>
+    <h1>Upcoming workshops, webinars and AI demonstrations.</h1>
+  </div>
+</section>
+<section class="section">
+  <div class="container timeline">
+    <% events.forEach((event) => { %>
+      <article class="timeline-item">
+        <time><%= event.event_date ? new Date(event.event_date).toLocaleDateString('en-GB') : 'Coming soon' %></time>
+        <div>
+          <h2><%= event.title %></h2>
+          <p><%= event.description %></p>
+          <span><%= event.location %></span>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<section class="section tint">
+  <div class="container insight-strip">
+    <article><strong>Webinars</strong><span>Learn AI strategy</span><p>Short sessions for leaders exploring automation and analytics.</p></article>
+    <article><strong>Workshops</strong><span>Design prototypes</span><p>Collaborative sessions that turn ideas into usable project briefs.</p></article>
+    <article><strong>Demos</strong><span>See AI in action</span><p>Practical demonstrations of assistant, dashboard and monitoring concepts.</p></article>
+  </div>
+</section>
+<%- include('../partials/public-footer') %>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | AI-Solutions Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar">
+    <a class="brand admin-brand" href="/admin/dashboard">
+      <img src="/images/ai_solutions_logo.png" alt="AI-Solutions logo">
+      <span>AI Studio</span>
+    </a>
+    <nav aria-label="Admin navigation">
+      <a class="<%= currentPath.startsWith('/admin/dashboard') ? 'active' : '' %>" href="/admin/dashboard"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Dashboard</a>
+      <a class="<%= currentPath.startsWith('/admin/enquiries') ? 'active' : '' %>" href="/admin/enquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i> Enquiries</a>
+      <span class="sidebar-label">Content</span>
+      <a class="<%= currentPath.startsWith('/admin/content/services') ? 'active' : '' %>" href="/admin/content/services"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Services</a>
+      <a class="<%= currentPath.startsWith('/admin/content/portfolio') ? 'active' : '' %>" href="/admin/content/portfolio"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Portfolio</a>
+      <a class="<%= currentPath.startsWith('/admin/content/testimonials') ? 'active' : '' %>" href="/admin/content/testimonials"><i class="fa-solid fa-star" aria-hidden="true"></i> Feedback</a>
+      <a class="<%= currentPath.startsWith('/admin/content/events') ? 'active' : '' %>" href="/admin/content/events"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Events</a>
+      <a class="<%= currentPath.startsWith('/admin/content/blogs') ? 'active' : '' %>" href="/admin/content/blogs"><i class="fa-solid fa-newspaper" aria-hidden="true"></i> Blogs</a>
+      <a class="<%= currentPath.startsWith('/admin/content/gallery') ? 'active' : '' %>" href="/admin/content/gallery"><i class="fa-solid fa-images" aria-hidden="true"></i> Gallery</a>
+      <span class="sidebar-label">Settings</span>
+      <a class="<%= currentPath.startsWith('/admin/settings/password') ? 'active' : '' %>" href="/admin/settings/password"><i class="fa-solid fa-key" aria-hidden="true"></i> Change Password</a>
+      <a class="<%= currentPath.startsWith('/admin/settings/site') ? 'active' : '' %>" href="/admin/settings/site"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Site Controls</a>
+      <a href="/"><i class="fa-solid fa-globe" aria-hidden="true"></i> Public Website</a>
+    </nav>
+    <form method="POST" action="/admin/logout">
+      <button class="btn danger full-width" type="submit">Logout</button>
+    </form>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-top">
+      <div>
+        <div class="welcome-chip admin-welcome"><i class="fa-solid fa-hand-sparkles" aria-hidden="true"></i> Welcome back, Admin</div>
+        <p class="eyebrow">AI-Solutions Control Centre</p>
+        <h1><%= title %></h1>
+      </div>
+      <div class="admin-top-actions">
+        <div class="notification-wrap">
+          <button
+            id="adminNotifyButton"
+            class="notify-button <%= typeof adminUnreadCount !== 'undefined' && adminUnreadCount > 0 ? 'has-new' : '' %>"
+            type="button"
+            aria-label="Open notifications"
+            aria-expanded="false"
+            aria-controls="adminNotificationPanel"
+          >
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <% if (typeof adminUnreadCount !== 'undefined' && adminUnreadCount > 0) { %>
+              <span><%= adminUnreadCount %></span>
+            <% } %>
+          </button>
+          <section id="adminNotificationPanel" class="notification-panel" aria-label="Notifications" hidden>
+            <div class="notification-head">
+              <div>
+                <strong>Notifications</strong>
+                <small>Recent admin activity</small>
+              </div>
+              <span id="notificationUnreadText"><%= typeof adminUnreadCount !== 'undefined' && adminUnreadCount > 0 ? `${adminUnreadCount} unread` : 'All read' %></span>
+            </div>
+            <div class="notification-tabs" aria-label="Notification categories">
+              <span>All notifications</span>
+              <span>Recent activities</span>
+            </div>
+            <div class="notification-list" role="list">
+              <% if (typeof adminNotifications !== 'undefined' && adminNotifications.length) { %>
+                <% adminNotifications.forEach((item, index) => { %>
+                  <a
+                    class="notification-item <%= item.unread ? 'unread' : '' %>"
+                    href="<%= item.url %>"
+                    role="listitem"
+                    data-notification-id="<%= item.id %>"
+                    data-notification-index="<%= index %>"
+                  >
+                    <span class="notification-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span>
+                    <span>
+                      <strong><%= item.label %></strong>
+                      <small><%= item.detail %></small>
+                      <time><%= new Date(item.time).toLocaleString('en-GB') %></time>
+                    </span>
+                  </a>
+                <% }) %>
+              <% } else { %>
+                <div class="notification-empty">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <strong>No notifications</strong>
+                  <small>New enquiries will appear here.</small>
+                </div>
+              <% } %>
+            </div>
+            <div class="notification-nav" aria-label="Notification navigation">
+              <button class="record-nav-btn" type="button" data-notification-prev disabled>
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
+              </button>
+              <button class="record-nav-btn" type="button" data-notification-next <%= typeof adminNotifications !== 'undefined' && adminNotifications.length > 1 ? '' : 'disabled' %>>
+                Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+        <button class="btn secondary refresh-page" type="button"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Refresh</button>
+        <a class="btn secondary" href="/admin/content/blogs/new"><i class="fa-solid fa-plus" aria-hidden="true"></i> New content</a>
+      </div>
+    </header>
+    <% if (success && success.length) { %>
+      <div class="flash success"><%= success[0] %></div>
+    <% } %>
+    <% if (error && error.length) { %>
+      <div class="flash error"><%= error[0] %></div>
+    <% } %>

@@ -1,0 +1,80 @@
+  </main>
+  <footer class="footer">
+    <div class="container footer-compact">
+      <div class="footer-brand">
+        <img src="/images/ai_solutions_logo.png" alt="AI-Solutions logo" class="footer-logo">
+        <p>Premium AI software, automation and prototyping support for ambitious organisations.</p>
+      </div>
+      <nav aria-label="Footer solutions">
+        <h2>Solutions</h2>
+        <a href="/services">AI Services</a>
+        <a href="/portfolio">Past Solutions</a>
+        <a href="/feedback">Reviews</a>
+      </nav>
+      <nav aria-label="Footer company links">
+        <h2>Company</h2>
+        <a href="/about">About</a>
+        <a href="/events">Events</a>
+        <a href="/gallery-blog">Gallery & Blog</a>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Sunderland, United Kingdom</p>
+        <p><i class="fa-solid fa-phone" aria-hidden="true"></i> +44 191 555 0184</p>
+        <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@ai-solutions.co.uk</p>
+      </div>
+      <div class="footer-social">
+        <h2>Connect</h2>
+        <div class="social-links" aria-label="Social media links">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 AI-Solutions. All rights reserved.</span>
+      <span>Terms of Service &middot; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <button id="chatbotLauncher" class="chatbot-launch" type="button" aria-label="Open Ally assistant">
+    <span class="assistant-glyph"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+    <small>Ally</small>
+  </button>
+
+  <section id="chatbotPanel" class="chatbot-panel chatbot-hidden" aria-label="Ally assistant">
+    <div class="chatbot-header">
+      <div>
+        <strong>Ally</strong>
+        <span>AI Smart Knowledge assistant for AI-Solutions.</span>
+      </div>
+      <button id="chatbotClose" class="chatbot-close" type="button" aria-label="Close Ally assistant">x</button>
+    </div>
+
+    <div id="chatbotMessages" class="chatbot-messages" aria-live="polite">
+      <p class="bot">
+        <span class="message-text">Hi, I am Ally. Ask me about AI-Solutions, services, projects, events, contact details or AI software ideas.</span>
+        <time class="message-time">Now</time>
+      </p>
+    </div>
+
+    <div class="quick-questions" aria-label="Suggested questions">
+      <button class="quick-question" type="button" data-question="What services do you offer?">Services</button>
+      <button class="quick-question" type="button" data-question="Can you build a website?">Website</button>
+      <button class="quick-question" type="button" data-question="Tell me about AI assistants.">AI assistants</button>
+      <button class="quick-question" type="button" data-question="Can I request a quotation?">Quotation</button>
+      <button class="quick-question" type="button" data-question="How can I contact your company?">Contact</button>
+    </div>
+
+    <form id="chatbotForm" class="chatbot-form">
+      <label class="sr-only" for="chatbotInput">Ask Ally a question</label>
+      <input id="chatbotInput" type="text" placeholder="Ask me anything..." autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

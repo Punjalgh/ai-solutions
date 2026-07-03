@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: ai-solutions
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ai-solutions-db
+          property: connectionString
+
+databases:
+  - name: ai-solutions-db
+    databaseName: ai_solutions
+    user: ai_solutions_user
+    plan: free

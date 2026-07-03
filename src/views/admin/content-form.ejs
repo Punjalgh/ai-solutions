@@ -1,0 +1,42 @@
+<%- include('../partials/admin-header') %>
+<section class="admin-panel">
+  <% if (action === 'edit' && typeof recordNav !== 'undefined') { %>
+    <nav class="record-nav" aria-label="<%= config.title %> record navigation">
+      <a class="record-nav-btn <%= recordNav.previous ? '' : 'disabled' %>" href="<%= recordNav.previous ? `/admin/content/${type}/${recordNav.previous.id}/edit` : '#' %>" aria-disabled="<%= recordNav.previous ? 'false' : 'true' %>">
+        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Previous
+      </a>
+      <a class="record-nav-btn <%= recordNav.next ? '' : 'disabled' %>" href="<%= recordNav.next ? `/admin/content/${type}/${recordNav.next.id}/edit` : '#' %>" aria-disabled="<%= recordNav.next ? 'false' : 'true' %>">
+        Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      </a>
+    </nav>
+  <% } %>
+  <form class="public-form single" method="POST" enctype="<%= config.imageField ? 'multipart/form-data' : 'application/x-www-form-urlencoded' %>" action="<%= action === 'edit' ? `/admin/content/${type}/${item.id}?_method=PUT` : `/admin/content/${type}` %>">
+    <% config.fields.forEach((field) => { %>
+      <% if (field === 'description' || field === 'summary' || field === 'comment') { %>
+        <label><%= config.labels[field] %><textarea name="<%= field %>" rows="5" required><%= item[field] || '' %></textarea></label>
+      <% } else if (field === 'event_date') { %>
+        <label><%= config.labels[field] %><input type="date" name="<%= field %>" value="<%= item[field] ? new Date(item[field]).toISOString().slice(0, 10) : '' %>" required></label>
+      <% } else if (field === 'rating') { %>
+        <label><%= config.labels[field] %><input type="number" name="<%= field %>" min="0" max="5" step="0.1" value="<%= item[field] || '' %>" required></label>
+      <% } else { %>
+        <label><%= config.labels[field] %><input name="<%= field %>" value="<%= item[field] || '' %>" required></label>
+      <% } %>
+    <% }) %>
+    <% if (config.imageField) { %>
+      <label>Upload image
+        <input type="file" name="image" accept="image/*">
+      </label>
+      <% if (item.image_path) { %>
+        <div class="upload-preview">
+          <span>Current image</span>
+          <img src="<%= item.image_path %>" alt="Current uploaded image">
+        </div>
+      <% } %>
+    <% } %>
+    <div class="button-row">
+      <button class="btn primary" type="submit"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i> Save</button>
+      <a class="btn secondary" href="/admin/content/<%= type %>"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/admin-footer') %>
