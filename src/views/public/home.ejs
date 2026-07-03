@@ -42,6 +42,9 @@
   <div class="container card-grid">
     <% services.forEach((service) => { %>
       <article class="card">
+        <% if (service.image_path) { %>
+          <img class="content-photo" src="<%= service.image_path %>" alt="<%= service.title %>">
+        <% } %>
         <span class="card-icon"><%= service.icon_label %></span>
         <h3><%= service.title %></h3>
         <p><%= service.description %></p>

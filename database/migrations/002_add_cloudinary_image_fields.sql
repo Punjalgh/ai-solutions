@@ -1,0 +1,13 @@
+ALTER TABLE services
+ADD COLUMN IF NOT EXISTS image_path VARCHAR(255),
+ADD COLUMN IF NOT EXISTS cloudinary_public_id VARCHAR(255);
+
+ALTER TABLE portfolio_items
+ADD COLUMN IF NOT EXISTS image_path VARCHAR(255),
+ADD COLUMN IF NOT EXISTS cloudinary_public_id VARCHAR(255);
+
+ALTER TABLE blogs
+ADD COLUMN IF NOT EXISTS cloudinary_public_id VARCHAR(255);
+
+ALTER TABLE gallery_items
+ADD COLUMN IF NOT EXISTS cloudinary_public_id VARCHAR(255);

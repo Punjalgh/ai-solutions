@@ -20,6 +20,7 @@ Free-plan note: Render free web services may sleep after inactivity. The first v
 - `.env.example` lists required local and production environment variables.
 - `package.json` includes `start`, `dev` and `seed:admin` scripts.
 - `src/config/db.js` supports both local DB settings and production `DATABASE_URL`.
+- `src/config/cloudinary.js` reads Cloudinary credentials from environment variables.
 
 ## Environment Variables
 
@@ -35,6 +36,9 @@ DB_USER=postgres
 DB_PASSWORD=your_postgres_password
 DB_NAME=ai_solutions
 SESSION_SECRET=replace-this-with-a-long-random-secret
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
 For Render production, use:
@@ -43,6 +47,9 @@ For Render production, use:
 NODE_ENV=production
 SESSION_SECRET=generated-by-render-or-your-own-long-secret
 DATABASE_URL=provided-by-render-postgresql
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
 Do not upload your real `.env` file to GitHub.
@@ -117,6 +124,12 @@ database/schema.sql
 
 You can connect with pgAdmin using Render's external database URL, or use any PostgreSQL query tool.
 
+If your database existed before the Cloudinary image upload changes, also run:
+
+```text
+database/migrations/002_add_cloudinary_image_fields.sql
+```
+
 ## Seed the Production Admin
 
 Set your local `.env` temporarily to use the Render external database URL:
@@ -149,8 +162,10 @@ After logging in, change the password from the admin settings page.
 4. Submit a contact enquiry.
 5. Open `/admin/login`.
 6. Log in and confirm the enquiry appears in the dashboard and enquiries table.
-7. Test blog/gallery uploads.
-8. Test admin notifications and content CRUD pages.
+7. Upload a service, portfolio, blog and gallery image.
+8. Confirm uploaded images load from Cloudinary URLs.
+9. Delete an uploaded image item and confirm the admin page still works.
+10. Test admin notifications and content CRUD pages.
 
 ## Assistant Deployment Note
 

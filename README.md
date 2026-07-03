@@ -8,6 +8,7 @@ AI-Solutions is a complete responsive prototype website for a fictional AI softw
 - Node.js and Express.js
 - PostgreSQL with prepared statements through `pg`
 - EJS templates
+- Cloudinary image hosting with `multer-storage-cloudinary`
 - Sessions with PostgreSQL session storage
 - `bcrypt` password hashing
 - Server-side validation with `express-validator`
@@ -28,6 +29,7 @@ ai-solutions/
     assistant/
       pluginLoader.js
       plugins/
+    config/cloudinary.js
     config/db.js
     middleware/auth.js
     services/assistantEngine.js
@@ -62,6 +64,9 @@ DB_USER=postgres
 DB_PASSWORD=your_postgres_password
 DB_NAME=ai_solutions
 SESSION_SECRET=write-a-long-random-secret
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
 ```
 
 5. Install project packages:
@@ -81,6 +86,27 @@ If you already created the database before the gallery/blog image upload feature
 ```text
 database/migrations/001_add_gallery_blog_images.sql
 ```
+
+If you are upgrading an existing database for Cloudinary image uploads on services, portfolio, blogs and gallery, also run:
+
+```text
+database/migrations/002_add_cloudinary_image_fields.sql
+```
+
+## Cloudinary Setup
+
+1. Create a free Cloudinary account at `https://cloudinary.com`.
+2. Open the Cloudinary dashboard.
+3. Copy your cloud name, API key and API secret.
+4. Add them to `.env` locally and to your Render environment variables:
+
+```env
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+```
+
+Admin uploads for services, portfolio, blogs and gallery are sent directly to Cloudinary. The PostgreSQL database stores the Cloudinary image URL in `image_path` and the Cloudinary public ID in `cloudinary_public_id`.
 
 ## How to Run Locally
 
@@ -144,6 +170,7 @@ If your assignment folder includes `ai_solutions_logo.png` and `ai_solutions_log
 - Dashboard showing enquiry totals, countries, job titles and recent enquiries
 - Enquiry search, detail view and delete
 - CRUD pages for services, portfolio, events, blogs and gallery items
+- Cloudinary image uploads for services, portfolio, blogs and gallery
 - Admin password change page
 - Site controls placeholder page
 

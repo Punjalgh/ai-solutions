@@ -9,6 +9,9 @@
   <div class="container card-grid">
     <% items.forEach((item) => { %>
       <article class="card portfolio-card">
+        <% if (item.image_path) { %>
+          <img class="content-photo" src="<%= item.image_path %>" alt="<%= item.title %>">
+        <% } %>
         <span class="pill"><%= item.industry %></span>
         <h2><%= item.title %></h2>
         <p><%= item.description %></p>

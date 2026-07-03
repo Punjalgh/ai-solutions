@@ -1,22 +1,35 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
-const path = require('path');
 const multer = require('multer');
+const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const { body, validationResult } = require('express-validator');
 const db = require('../config/db');
+const cloudinary = require('../config/cloudinary');
 const { requireAdmin, redirectIfLoggedIn } = require('../middleware/auth');
 const { cleanBody, cleanText } = require('../utils/sanitize');
 
 const router = express.Router();
 
+const cloudinaryStorage = new CloudinaryStorage({
+  cloudinary,
+  params: async (req, file) => {
+    const extensionlessName = file.originalname
+      .toLowerCase()
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '');
+
+    return {
+      folder: `ai-solutions/${req.params.type || 'content'}`,
+      resource_type: 'image',
+      allowed_formats: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+      public_id: `${Date.now()}-${extensionlessName || 'image'}`
+    };
+  }
+});
+
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: path.join(__dirname, '..', '..', 'public', 'uploads'),
-    filename: (req, file, callback) => {
-      const safeName = file.originalname.toLowerCase().replace(/[^a-z0-9.]+/g, '-');
-      callback(null, `${Date.now()}-${safeName}`);
-    }
-  }),
+  storage: cloudinaryStorage,
   fileFilter: (req, file, callback) => {
     if (!file.mimetype.startsWith('image/')) {
       return callback(new Error('Only image files can be uploaded.'));
@@ -25,19 +38,39 @@ const upload = multer({
   },
   limits: { fileSize: 2 * 1024 * 1024 }
 });
+const uploadImage = upload.single('image');
+
+function handleImageUpload(req, res, next) {
+  uploadImage(req, res, (error) => {
+    if (!error) return next();
+    req.flash('error', error.message || 'Image upload failed. Please check the file and Cloudinary settings.');
+    return res.redirect(req.get('Referrer') || `/admin/content/${req.params.type || ''}`);
+  });
+}
+
+async function deleteCloudinaryImage(publicId) {
+  if (!publicId) return;
+  try {
+    await cloudinary.uploader.destroy(publicId);
+  } catch (error) {
+    console.error(`Cloudinary delete failed for ${publicId}: ${error.message}`);
+  }
+}
 
 const resourceConfig = {
   services: {
     table: 'services',
     title: 'Services',
     fields: ['title', 'description', 'icon_label'],
-    labels: { title: 'Service name', description: 'Description', icon_label: 'Icon label' }
+    labels: { title: 'Service name', description: 'Description', icon_label: 'Icon label' },
+    imageField: true
   },
   portfolio: {
     table: 'portfolio_items',
     title: 'Portfolio Items',
     fields: ['title', 'description', 'industry'],
-    labels: { title: 'Solution name', description: 'Description', industry: 'Industry' }
+    labels: { title: 'Solution name', description: 'Description', industry: 'Industry' },
+    imageField: true
   },
   testimonials: {
     table: 'testimonials',
@@ -244,15 +277,15 @@ router.get('/content/:type/new', requireAdmin, (req, res) => {
   res.render('admin/content-form', { title: `New ${config.title}`, type: req.params.type, config, item: {}, action: 'create' });
 });
 
-router.post('/content/:type', requireAdmin, upload.single('image'), async (req, res) => {
+router.post('/content/:type', requireAdmin, handleImageUpload, async (req, res) => {
   const config = resourceConfig[req.params.type];
   if (!config) return res.status(404).render('admin/not-found', { title: 'Not found' });
   const data = cleanBody(req.body, config.fields);
   const dbFields = [...config.fields];
   const values = config.fields.map((field) => data[field]);
   if (config.imageField) {
-    dbFields.push('image_path');
-    values.push(req.file ? `/uploads/${req.file.filename}` : '');
+    dbFields.push('image_path', 'cloudinary_public_id');
+    values.push(req.file ? req.file.path : '', req.file ? req.file.filename : '');
   }
   const placeholders = dbFields.map((_, index) => `$${index + 1}`).join(', ');
   await db.query(
@@ -272,21 +305,28 @@ router.get('/content/:type/:id/edit', requireAdmin, async (req, res) => {
   res.render('admin/content-form', { title: `Edit ${config.title}`, type: req.params.type, config, item: rows[0], action: 'edit', recordNav });
 });
 
-router.put('/content/:type/:id', requireAdmin, upload.single('image'), async (req, res) => {
+router.put('/content/:type/:id', requireAdmin, handleImageUpload, async (req, res) => {
   const config = resourceConfig[req.params.type];
   if (!config) return res.status(404).render('admin/not-found', { title: 'Not found' });
+  const existingRows = await db.query(`SELECT * FROM ${config.table} WHERE id = $1 LIMIT 1`, [req.params.id]);
+  if (!existingRows.length) return res.status(404).render('admin/not-found', { title: 'Not found' });
   const data = cleanBody(req.body, config.fields);
   const dbFields = [...config.fields];
   const values = config.fields.map((field) => data[field]);
+  let oldCloudinaryPublicId = null;
   if (config.imageField && req.file) {
-    dbFields.push('image_path');
-    values.push(`/uploads/${req.file.filename}`);
+    dbFields.push('image_path', 'cloudinary_public_id');
+    values.push(req.file.path, req.file.filename);
+    oldCloudinaryPublicId = existingRows[0].cloudinary_public_id;
   }
   const setSql = dbFields.map((field, index) => `${field} = $${index + 1}`).join(', ');
   await db.query(
     `UPDATE ${config.table} SET ${setSql} WHERE id = $${dbFields.length + 1}`,
     [...values, req.params.id]
   );
+  if (oldCloudinaryPublicId) {
+    await deleteCloudinaryImage(oldCloudinaryPublicId);
+  }
   req.flash('success', `${config.title} item updated.`);
   res.redirect(`/admin/content/${req.params.type}`);
 });
@@ -294,7 +334,13 @@ router.put('/content/:type/:id', requireAdmin, upload.single('image'), async (re
 router.delete('/content/:type/:id', requireAdmin, async (req, res) => {
   const config = resourceConfig[req.params.type];
   if (!config) return res.status(404).render('admin/not-found', { title: 'Not found' });
+  const rows = config.imageField
+    ? await db.query(`SELECT cloudinary_public_id FROM ${config.table} WHERE id = $1 LIMIT 1`, [req.params.id])
+    : [];
   await db.query(`DELETE FROM ${config.table} WHERE id = $1`, [req.params.id]);
+  if (config.imageField && rows.length) {
+    await deleteCloudinaryImage(rows[0].cloudinary_public_id);
+  }
   req.flash('success', `${config.title} item deleted.`);
   res.redirect(`/admin/content/${req.params.type}`);
 });

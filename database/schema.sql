@@ -26,6 +26,8 @@ CREATE TABLE IF NOT EXISTS services (
   title VARCHAR(150) NOT NULL,
   description TEXT NOT NULL,
   icon_label VARCHAR(20) NOT NULL,
+  image_path VARCHAR(255),
+  cloudinary_public_id VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -34,6 +36,8 @@ CREATE TABLE IF NOT EXISTS portfolio_items (
   title VARCHAR(150) NOT NULL,
   description TEXT NOT NULL,
   industry VARCHAR(100) NOT NULL,
+  image_path VARCHAR(255),
+  cloudinary_public_id VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -60,6 +64,7 @@ CREATE TABLE IF NOT EXISTS blogs (
   summary TEXT NOT NULL,
   category VARCHAR(100) NOT NULL,
   image_path VARCHAR(255),
+  cloudinary_public_id VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -69,6 +74,7 @@ CREATE TABLE IF NOT EXISTS gallery_items (
   description TEXT NOT NULL,
   image_label VARCHAR(100) NOT NULL,
   image_path VARCHAR(255),
+  cloudinary_public_id VARCHAR(255),
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

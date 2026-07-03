@@ -59,7 +59,7 @@ module.exports = {
       groups: [['upload', 'photos'], ['gallery', 'image'], ['blog', 'image'], ['image', 'upload']],
       responses: [
         'Yes. Admins can upload images for gallery and blog items through the admin content management pages.',
-        'Uploaded images are stored in the project uploads folder and displayed on the public Gallery and Blog page.',
+        'Uploaded images are stored on Cloudinary, while PostgreSQL stores the image URL and Cloudinary public ID for display and cleanup.',
         'The upload control accepts image files and keeps the prototype realistic for a client or academic demonstration.'
       ],
       suggestions: ['Tell me about the blog.', 'What can admins do?', 'Can this deploy on Render?']
