@@ -10,7 +10,7 @@ AI-Solutions is a complete responsive prototype website for a fictional AI softw
 - EJS templates
 - Cloudinary image hosting with `multer-storage-cloudinary`
 - Sessions with PostgreSQL session storage
-- `bcrypt` password hashing
+- `bcryptjs` password hashing
 - Server-side validation with `express-validator`
 
 ## Folder Structure
@@ -141,7 +141,7 @@ Email: admin@ai-solutions.local
 Password: Admin@123
 ```
 
-The password is hashed with `bcrypt` before it is stored in the database.
+The password is hashed with `bcryptjs` before it is stored in the database.
 
 ## Logo Files
 

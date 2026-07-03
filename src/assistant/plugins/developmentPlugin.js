@@ -111,7 +111,7 @@ module.exports = {
       keywords: ['technologies', 'tech', 'stack', 'node', 'express', 'postgresql', 'javascript', 'html', 'css'],
       groups: [['tech', 'stack'], ['node', 'express'], ['html', 'css'], ['what', 'database']],
       responses: [
-        'This prototype uses HTML, CSS, JavaScript, Node.js, Express.js, EJS templates, PostgreSQL, sessions, bcrypt and server-side validation.',
+        'This prototype uses HTML, CSS, JavaScript, Node.js, Express.js, EJS templates, PostgreSQL, sessions, bcryptjs and server-side validation.',
         'For AI-Solutions projects, the exact stack depends on the brief, but common building blocks include web frontends, backend APIs, PostgreSQL databases and secure admin tools.',
         'The current website is built for localhost and deployment with environment-based configuration, PostgreSQL storage and a local assistant knowledge system.'
       ],
